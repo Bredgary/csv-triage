@@ -1,0 +1,21 @@
+id_transaccion,fecha,rut_cliente,nombre_cliente,telefono,email,monto_compra,nro_compras_ult_12m,score_riesgo,region,canal,estado_civil,ingreso_declarado,tiene_deuda,antiguedad_meses,notas_internas,origen_carga
+TXN-0000001,2023-03-15,15.234.567-8,Juan Pérez,+56912345678,juan.perez@mail.cl,125000,8,320,Metropolitana,Web,Casado,1250000,1,47,,sistema_principal_v4
+TXN-0000002,2024-01-22,12.345.678-9,María González,+56987654321,maria.gonzalez@gmail.com,89000,3,680,Valparaíso,App,Soltero,,0,19,,sistema_principal_v4
+TXN-0000003,2023-11-05,18.765.432-1,Carlos Rodríguez,56911223344,carlos.r@empresa.cl,245000,12,210,Biobío,Sucursal,Casado,980000,1,63,,sistema_principal_v4
+TXN-0000004,2024-02-10,20.111.222-3,Ana López,,ana.lopez@outlook.cl,67000,2,810,Metropolitana,Call Center,Divorciado,,0,8,,sistema_principal_v4
+TXN-0000005,2023-07-30,11.999.888-7,Pedro Martínez,+56955443322,pedro.martinez@mail.cl,178000,7,450,Araucanía,Web,Soltero,1450000,0,34,,sistema_principal_v4
+TXN-0000006,2024-01-05,15.234.567-8,Laura Sánchez,+56999887766,laura.s@corporativo.cl,92000,5,290,Antofagasta,App,Casado,720000,1,51,,sistema_principal_v4
+TXN-0000007,2023-09-18,23.456.789-0,Diego Torres,,diego.torres@personal.com,310000,15,150,Metropolitana,Sucursal,Conviviente,2100000,0,82,,sistema_principal_v4
+TXN-0000008,2024-03-01,9.876.543-2,Camila Vargas,+56933445566,camila.vargas@live.cl,54000,1,920,Los Lagos,Web,Soltero,,0,4,,sistema_principal_v4
+TXN-0000009,2023-12-12,17.654.321-9,Juan Pérez,+56922334455,jperez@otro.cl,156000,9,380,Metropolitana,Call Center,Casado,980000,1,29,,sistema_principal_v4
+TXN-0000010,2023-05-20,14.567.890-1,María González,,maria.gonzalez@empresa.cl,420000,22,95,Valparaíso,App,Soltero,3200000,0,71,,sistema_principal_v4
+TXN-0000011,2024-02-28,19.333.444-5,Andrés Morales,+56966778899,andres.morales@mail.cl,87000,4,610,Biobío,Sucursal,Casado,850000,1,22,,sistema_principal_v4
+TXN-0000012,2023-08-14,21.555.666-7,Sofía Reyes,,sofia.reyes@gmail.com,199000,11,275,Metropolitana,Web,Divorciado,1350000,0,55,,sistema_principal_v4
+TXN-0000013,2023-10-03,8.222.333-4,Lucas Fernández,+56944556677,lucas.fernandez@corp.cl,65000,2,770,Araucanía,App,Soltero,,1,16,,sistema_principal_v4
+TXN-0000014,2024-01-15,16.888.999-6,Valentina Cruz,+56911224455,valentina.cruz@personal.cl,285000,13,180,Antofagasta,Sucursal,Casado,1780000,0,48,,sistema_principal_v4
+TXN-0000015,2023-06-22,13.444.555-8,Matías Vargas,,matias.v@outlook.com,112000,6,510,Metropolitana,Call Center,Soltero,650000,1,37,,sistema_principal_v4
+TXN-0000016,2023-04-09,22.777.888-0,Isabela Torres,+56999881122,isabela.torres@mail.cl,76000,3,840,Los Lagos,Web,Casado,,0,11,,sistema_principal_v4
+TXN-0000017,2024-03-10,10.123.456-9,Benjamín Soto,+56933446688,benjamin.soto@gmail.com,167000,8,340,Valparaíso,App,Conviviente,1120000,0,26,,sistema_principal_v4
+TXN-0000018,2023-11-27,18.555.666-3,Renata Díaz,,renata.diaz@empresa.cl,93000,4,590,Biobío,Sucursal,Soltero,780000,1,43,,sistema_principal_v4
+TXN-0000019,2023-02-05,12.345.678-9,Carlos Rodríguez,+56955667788,carlos.r@otro.cl,405000,18,120,Metropolitana,Web,Casado,2500000,0,67,,sistema_principal_v4
+TXN-0000020,2024-02-18,24.111.222-1,Paula Núñez,+56922335577,paula.nunez@live.cl,58000,1,890,Metropolitana,Call Center,Soltero,,0,7,,sistema_principal_v4

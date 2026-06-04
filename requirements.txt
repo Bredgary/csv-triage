@@ -1,0 +1,11 @@
+# DiagData - Fase 1
+# Entorno recomendado: Python 3.11 o 3.12 (3.14 aún no es estable con todo el stack)
+streamlit>=1.42.0
+pandas>=2.2.0
+polars>=1.9.0
+plotly>=5.24.0
+jinja2>=3.1.4
+charset-normalizer>=3.3.2
+python-dateutil>=2.9.0
+numpy>=1.26.0
+scipy>=1.14.0

@@ -1,0 +1,44 @@
+[project]
+name = "diagdata"
+version = "0.1.2"  # Fase 1 Demo Ready
+description = "DiagData - Herramienta responsable de diagnóstico de datos para demos corporativas"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"  # 3.11 y 3.12 recomendados. 3.14 aún inestable con polars/scipy
+license = {text = "MIT"}
+authors = [{name = "DiagData Team"}]
+
+dependencies = [
+    "streamlit>=1.42.0",
+    "pandas>=2.2.0",
+    "polars>=1.9.0",
+    "plotly>=5.24.0",
+    "jinja2>=3.1.4",
+    "charset-normalizer>=3.3.2",
+    "python-dateutil>=2.9.0",
+    "numpy>=1.26.0",
+    "scipy>=1.14.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.8.0",
+    "black>=24.10.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.black]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/diagdata"]

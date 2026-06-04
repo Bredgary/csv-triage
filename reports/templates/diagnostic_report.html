@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DiagData • Reporte de Diagnóstico - {{ result.filename }}</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --accent: #334155;
+        }
+        
+        body {
+            font-family: "Inter", "Segoe UI", "Roboto", "Helvetica Neue", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: #1e2937;
+            background: #f8fafc;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e2937 100%);
+            color: white;
+            padding: 2rem 0;
+            border-bottom: 6px solid #475569;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        h1 { 
+            font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif; 
+            font-size: 2.1rem; 
+            margin: 0 0 0.25rem 0; 
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+        
+        .subtitle {
+            color: #94a3b8;
+            font-size: 1.05rem;
+            margin: 0;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 12px;
+            padding: 1.75rem;
+            margin-bottom: 1.75rem;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin: 0 0 1rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .warning-box {
+            background: #fef3c7;
+            border-left: 5px solid #d97706;
+            padding: 1rem 1.25rem;
+            margin: 1rem 0;
+            border-radius: 6px;
+            color: #78350f;
+        }
+        
+        .alert-sensitive {
+            background: #fee2e2;
+            border-left: 5px solid #dc2626;
+            color: #7f1d1d;
+        }
+        
+        .metric {
+            display: inline-block;
+            background: #f1f5f9;
+            padding: 0.35rem 0.85rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-right: 0.5rem;
+            margin-bottom: 0.35rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.925rem;
+        }
+        
+        th, td {
+            padding: 0.6rem 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: #475569;
+        }
+        
+        .score {
+            font-size: 3.1rem;
+            font-weight: 700;
+            line-height: 1;
+            color: #0f172a;
+        }
+        
+        .grade {
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 0.25rem 0.9rem;
+            border-radius: 9999px;
+            display: inline-block;
+        }
+        
+        .grade-excelente { background: #dcfce7; color: #166534; }
+        .grade-bueno { background: #dbeafe; color: #1e40af; }
+        .grade-regular { background: #fef3c7; color: #854d0e; }
+        .grade-bajo { background: #ffedd5; color: #9a3412; }
+        .grade-critico { background: #fee2e2; color: #991b1b; }
+        
+        .footer {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #cbd5e1;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+        
+        .limitation {
+            font-size: 0.9rem;
+            background: #f1f5f9;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .finding {
+            background: #fef2f2;
+            padding: 0.65rem 0.9rem;
+            border-radius: 6px;
+            margin-bottom: 0.6rem;
+            border-left: 4px solid #f87171;
+        }
+        
+        .recommendation {
+            border-left: 4px solid #64748b;
+            padding-left: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .small { font-size: 0.8rem; color: #64748b; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1>DiagData</h1>
+            <p class="subtitle">Reporte de Diagnóstico Responsable de Datos</p>
+            <p style="margin: 0.75rem 0 0; color: #64748b; font-size: 0.95rem;">
+                {{ result.filename }} • {{ generated_at }} • DiagData v{{ diagdata_version }}
+            </p>
+        </div>
+    </div>
+
+    <div class="container" style="margin-top: 2rem;">
+
+        <!-- RESUMEN EJECUTIVO -->
+        <div class="section">
+            <h2 class="section-title">Resumen Ejecutivo</h2>
+            
+            <div style="display: flex; gap: 3rem; align-items: flex-end; flex-wrap: wrap;">
+                <div>
+                    <div class="score">{{ result.quality.score }}</div>
+                    <div style="margin-top: -0.6rem; font-size: 0.95rem; color: #64748b;">/ 100</div>
+                </div>
+                <div>
+                    <span class="grade grade-{{ result.quality.grade|lower|replace('é','e')|replace('í','i') }}">
+                        {{ result.quality.grade }}
+                    </span>
+                    <div style="margin-top: 0.6rem; font-size: 1rem;">
+                        {{ result.rows | int | string | replace(",", ".") }} filas × {{ result.columns }} columnas
+                    </div>
+                </div>
+            </div>
+
+            <p style="margin-top: 1rem; font-size: 1.02rem;">
+                {{ result.quality.summary }}
+            </p>
+
+            {% if result.has_sensitive_risk %}
+            <div class="warning-box alert-sensitive" style="margin-top: 1.25rem;">
+                <strong>⚠️ RIESGO DE DATOS SENSIBLES</strong><br>
+                {{ result.sensitive_risk_message }}
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- METADATOS DEL ARCHIVO -->
+        <div class="section">
+            <h2 class="section-title">Descripción del Archivo</h2>
+            <table>
+                <tr><th>Archivo</th><td>{{ result.filename }}</td></tr>
+                <tr><th>Tamaño</th><td>{{ result.file_size_human }}</td></tr>
+                <tr><th>Codificación</th><td>{{ result.encoding }}</td></tr>
+                <tr><th>Separador</th><td><code>{{ result.separator }}</code></td></tr>
+                <tr><th>Filas</th><td>{{ "{:,}".format(result.rows) }}</td></tr>
+                <tr><th>Columnas</th><td>{{ result.columns }}</td></tr>
+                <tr><th>Tiempo de carga</th><td>{{ result.load_time_seconds }}s</td></tr>
+            </table>
+
+            {% if result.load_warnings %}
+            <div style="margin-top: 1rem;">
+                {% for w in result.load_warnings %}
+                <div class="warning-box small">{{ w }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- CALIDAD DE DATOS -->
+        <div class="section">
+            <h2 class="section-title">Calidad de Datos ({{ result.quality.score }}/100)</h2>
+            
+            <p><strong>{{ result.quality.summary }}</strong></p>
+
+            {% if result.quality.issues %}
+            <h4 style="margin: 1.25rem 0 0.5rem;">Problemas detectados</h4>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Problema</th>
+                        <th>Severidad</th>
+                        <th>Puntos</th>
+                        <th>Afecta</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for issue in result.quality.issues %}
+                    <tr>
+                        <td>{{ issue.description }}</td>
+                        <td>{{ issue.severity }}</td>
+                        <td style="font-weight:600; color:#b91c1c;">-{{ issue.points_deducted }}</td>
+                        <td class="small">{{ issue.affected_columns|join(', ') if issue.affected_columns else '—' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p>No se detectaron problemas graves de calidad.</p>
+            {% endif %}
+        </div>
+
+        <!-- DATOS SENSIBLES -->
+        {% set sensitive_list = masked_sensitive_findings if masked_sensitive_findings is defined else result.sensitive_findings %}
+        {% if sensitive_list %}
+        <div class="section">
+            <h2 class="section-title">Datos Sensibles Detectados</h2>
+            <div class="warning-box alert-sensitive">
+                Este archivo contiene posibles datos sensibles. Se recomienda anonimizar o pseudonimizar 
+                antes de cualquier procesamiento o compartición.
+            </div>
+            
+            {% for f in sensitive_list %}
+            <div class="finding">
+                <strong>{{ f.column }}</strong> — {{ f.category }} ({{ f.confidence }})<br>
+                <span class="small">{{ f.explanation }}</span>
+                {% if f.example_values %}
+                <div style="margin-top:0.35rem; font-family:monospace; font-size:0.8rem;">
+                    Ejemplos: {{ f.example_values|join(' | ') }}
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- PERFIL POR COLUMNA (resumido) -->
+        <div class="section">
+            <h2 class="section-title">Perfil de Columnas (resumen)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Columna</th>
+                        <th>Tipo</th>
+                        <th>Nulos %</th>
+                        <th>Únicos %</th>
+                        <th>Notas</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in result.column_profiles[:25] %}
+                    <tr>
+                        <td><strong>{{ p.name }}</strong></td>
+                        <td>{{ p.inferred_type }}</td>
+                        <td>{{ p.null_pct }}%</td>
+                        <td>{{ p.unique_pct }}%</td>
+                        <td class="small">
+                            {% if p.is_constant %}Constante · {% endif %}
+                            {% if p.is_almost_empty %}Casi vacía · {% endif %}
+                            {% if p.is_likely_id %}Posible ID · {% endif %}
+                            {% if p.is_high_cardinality %}Alta cardinalidad{% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% if result.column_profiles|length > 25 %}
+            <p class="small" style="margin-top:0.75rem;">
+                Mostrando las primeras 25 columnas de {{ result.column_profiles|length }}.
+            </p>
+            {% endif %}
+        </div>
+
+        <!-- RECOMENDACIONES -->
+        <div class="section">
+            <h2 class="section-title">Recomendaciones de Análisis</h2>
+            
+            {% for rec in result.recommendations %}
+            <div class="recommendation">
+                <strong>{{ rec.analysis_type }}</strong>
+                {% if rec.feasible %}
+                    <span style="color:#166534; font-size:0.85rem;">(factible)</span>
+                {% else %}
+                    <span style="color:#b91c1c; font-size:0.85rem;">(no recomendado)</span>
+                {% endif %}
+                <div style="margin: 0.35rem 0 0.4rem; color:#334155;">
+                    {{ rec.reason }}
+                </div>
+                {% if rec.caveats %}
+                <ul style="margin:0.3rem 0 0; padding-left:1.1rem; font-size:0.9rem; color:#475569;">
+                    {% for c in rec.caveats %}
+                    <li>{{ c }}</li>
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- ADVERTENCIAS Y LIMITACIONES -->
+        <div class="section">
+            <h2 class="section-title">Limitaciones y Advertencias Importantes</h2>
+            
+            {% for w in result.general_warnings %}
+            <div class="warning-box">{{ w }}</div>
+            {% endfor %}
+            
+            <h4 style="margin-top:1.5rem;">Limitaciones de este análisis</h4>
+            {% for lim in result.limitations %}
+            <div class="limitation">{{ lim }}</div>
+            {% endfor %}
+            
+            <div style="margin-top:1.5rem; font-size:0.85rem; color:#475569;">
+                <strong>Este reporte es solo exploratorio.</strong> No debe utilizarse como base única para decisiones 
+                de negocio, cumplimiento normativo ni modelado productivo. 
+                Siempre requiere validación humana y conocimiento del contexto del negocio.
+            </div>
+        </div>
+
+        <div class="footer">
+            Generado por DiagData v{{ diagdata_version }} • Herramienta de diagnóstico responsable para demos corporativas<br>
+            {{ generated_at }} — Este documento no constituye una auditoría formal de datos.
+        </div>
+
+    </div>
+</body>
+</html>
